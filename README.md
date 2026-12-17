@@ -81,3 +81,4 @@ Pour changer le titre ou le message, modifie juste `cadeaux.js`.
 - Le son ne démarre jamais tout seul sur un téléphone, c'est pour ça qu'il y a le bouton : c'est le toucher qui autorise le son.
 - iPhone : la puce se lit écran allumé et déverrouillé, en approchant le haut du téléphone. Android : NFC activé dans les réglages.
 - Colle la puce au dos de la photo, pas sur une partie métallique du cadre (le métal bloque le NFC).
+- **Garder la vidéo :** la page a un bouton « Enregistrer la vidéo dans mes photos ». Sur iPhone, il ouvre le menu Partager, où il suffit de choisir « Enregistrer la vidéo » pour qu'elle arrive dans la pellicule. Sur Android, la vidéo se télécharge ou se partage. Pour enlever ce bouton sur un cadeau, ajoute `telechargement: false` dans `cadeaux.js`.
