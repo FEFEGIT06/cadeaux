@@ -72,17 +72,15 @@ video{width:100%;height:100%;object-fit:contain;background:#000}
   <button id="fermer" class="sec">Fermer</button>
 </div>
 
-<script src="cadeaux.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
-  const liste = window.CADEAUX || {};
   const v = $('video');
   let c;
 
   function charger() {
     const id = (location.hash.slice(1) || new URLSearchParams(location.search).get('c') || window.CADEAU_PAR_DEFAUT || '').toLowerCase();
-    c = liste[id];
+    c = (window.CADEAUX || {})[id];
     if (!c) { $('erreur').style.display = 'block'; $('play').style.display = 'none'; $('invite').style.display = 'none'; return; }
     $('erreur').style.display = 'none'; $('play').style.display = ''; $('invite').style.display = '';
     document.body.className = c.theme || 'noel';
@@ -169,7 +167,11 @@ video{width:100%;height:100%;object-fit:contain;background:#000}
     })(0);
   }
 
-  charger();
+  // cadeaux.js est rechargé à chaque visite pour que tes changements apparaissent tout de suite
+  const cfg = document.createElement('script');
+  cfg.src = 'cadeaux.js?t=' + Date.now();
+  cfg.onload = cfg.onerror = charger;
+  document.body.appendChild(cfg);
 }
 </script>
 </body>
