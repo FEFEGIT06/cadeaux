@@ -25,9 +25,9 @@ window.CADEAUX = {
   },
 
   collegue: {
-    titre: "La dernière canette",
-    message: "Le monde est en ruine. Une seule mission : retrouver la dernière canette.",
-    signature: "Joyeux Noël, de la part de FeFe",
+    titre: "The Last Quest",
+    message: "Le monde est en ruine. Une seule mission t'attend.",
+    signature: "Joyeux Noël, de la part de Secret Santa",
     video: "videos/exemple-horizontal.mp4",   // plus tard : "videos/collegue.mp4"
     format: "horizontal",
     theme: "apocalypse",
