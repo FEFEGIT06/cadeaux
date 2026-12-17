@@ -10,6 +10,7 @@
 //  Thèmes disponibles : "noel", "nuit", "doux", "sobre", "apocalypse"
 //  Format : la page devine seule si la vidéo est verticale ou
 //  horizontale. Tu peux le forcer avec format: "horizontal".
+//  telechargement: false enlève le bouton « Enregistrer la vidéo ».
 //  neige: true fait tomber de la neige (des cendres en apocalypse).
 // ============================================================
 

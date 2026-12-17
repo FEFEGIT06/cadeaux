@@ -40,6 +40,8 @@ video{width:100%;height:100%;object-fit:contain;background:#000}
 #fin .sec{background:transparent;color:#fff;border:2px solid #fff}
 #neige{position:fixed;inset:0;pointer-events:none;z-index:1}
 #erreur{display:none;max-width:32ch}
+#garder{background:none;border:0;color:var(--soft);font:700 15px Nunito,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px 12px;cursor:pointer}
+#garder:disabled,#fin button:disabled{opacity:.6;cursor:wait}
 #tourne{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);z-index:5;background:rgba(0,0,0,.7);color:#fff;padding:10px 18px;border-radius:30px;font-weight:700;display:none;align-items:center;gap:10px;white-space:nowrap}
 #tourne.on{display:flex}
 #tourne svg{width:24px;height:24px}
@@ -57,6 +59,7 @@ video{width:100%;height:100%;object-fit:contain;background:#000}
   </button>
   <p id="invite">Toucher pour lancer · monte le son</p>
   <p id="signature"></p>
+  <button id="garder">Enregistrer la vidéo dans mes photos</button>
   <p id="erreur">Ce cadeau est introuvable. Vérifie la fin de l'adresse (#nom).</p>
 </main>
 
@@ -69,6 +72,7 @@ video{width:100%;height:100%;object-fit:contain;background:#000}
 <div id="fin">
   <p id="finTxt" style="font:28px 'DM Serif Display',Georgia,serif"></p>
   <button id="revoir">Revoir la vidéo</button>
+  <button id="garder2">Enregistrer dans mes photos</button>
   <button id="fermer" class="sec">Fermer</button>
 </div>
 
@@ -81,7 +85,7 @@ video{width:100%;height:100%;object-fit:contain;background:#000}
   function charger() {
     const id = (location.hash.slice(1) || new URLSearchParams(location.search).get('c') || window.CADEAU_PAR_DEFAUT || '').toLowerCase();
     c = (window.CADEAUX || {})[id];
-    if (!c) { $('erreur').style.display = 'block'; $('play').style.display = 'none'; $('invite').style.display = 'none'; return; }
+    if (!c) { boutons().forEach(b => b.style.display = 'none'); $('erreur').style.display = 'block'; $('play').style.display = 'none'; $('invite').style.display = 'none'; return; }
     $('erreur').style.display = 'none'; $('play').style.display = ''; $('invite').style.display = '';
     document.body.className = c.theme || 'noel';
     $('titre').textContent = c.titre || '';
@@ -90,6 +94,8 @@ video{width:100%;height:100%;object-fit:contain;background:#000}
     $('finTxt').textContent = c.signature || c.titre || '';
     document.title = c.titre || 'Un cadeau pour toi';
     v.src = c.video;
+    fichier = null; prep = null; texte();
+    boutons().forEach(b => b.style.display = c.telechargement === false ? 'none' : '');
     majInvite();
     neige(c.neige !== false);
   }
@@ -133,6 +139,41 @@ video{width:100%;height:100%;object-fit:contain;background:#000}
     $('lecteur').classList.remove('on');
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
   }
+
+  // Enregistrer la vidéo : menu Partager du téléphone (« Enregistrer la vidéo » sur iPhone),
+  // sinon téléchargement classique. Désactivable avec telechargement: false dans cadeaux.js
+  let fichier = null, prep = null;
+  const boutons = () => [$('garder'), $('garder2')];
+  const texte = t => boutons().forEach((b, i) => { b.textContent = t || (i ? 'Enregistrer dans mes photos' : 'Enregistrer la vidéo dans mes photos'); });
+  function preparer() {
+    if (!prep) prep = fetch(c.video).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => {
+      const nom = (c.titre || 'cadeau').replace(/[^\w\- ]+/g, '').trim().replace(/ +/g, '-') || 'cadeau';
+      return fichier = new File([b], nom + '.mp4', { type: 'video/mp4' });
+    }).catch(e => { prep = null; throw e; });
+    return prep;
+  }
+  function telecharger(f) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(f); a.download = f.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+  async function garder() {
+    if (!fichier) {
+      boutons().forEach(b => b.disabled = true); texte('Préparation de la vidéo…');
+      try { await preparer(); texte('Prêt ! Touche ici pour enregistrer'); }
+      catch (e) { texte('Oups, réessaie dans un instant'); }
+      boutons().forEach(b => b.disabled = false);
+      return; // le téléphone exige un nouveau toucher pour ouvrir le menu Partager
+    }
+    if (navigator.canShare && navigator.canShare({ files: [fichier] })) {
+      try { await navigator.share({ files: [fichier] }); } catch (e) {}
+    } else telecharger(fichier);
+    texte();
+  }
+  $('garder').addEventListener('click', garder);
+  $('garder2').addEventListener('click', garder);
+  v.addEventListener('playing', () => { if (c && c.telechargement !== false) preparer().catch(() => {}); });
 
   $('play').addEventListener('click', lancer);
   $('revoir').addEventListener('click', lancer);
