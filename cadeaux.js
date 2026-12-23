@@ -16,7 +16,7 @@
 //  Facultatif : surtitre, consigne, invite (texte sous le bouton)
 //  et fond (image de fond).
 //  Facultatif aussi : fin (texte après la vidéo), code (mot secret, voir
-//  le guide), etape et lieu (chasse au trésor à suivre dans l'ordre).
+//  le guide), etape (chasse au trésor à suivre dans l'ordre).
 // ============================================================
 
 window.CADEAUX = {
@@ -28,9 +28,8 @@ window.CADEAUX = {
     message: "Le désert cache un premier coffre.",
     signature: "Indice 1 sur 5",
     invite: "Touche le sceau · monte le son",
-    fin: "Retiens bien ta lettre. Prochaine étape : la photo n° 2, celle face à la mer, en bas à droite.",
+    fin: "Retiens bien ta lettre et note-la sur ta carte, puis suis les pattes.",
     etape: 1,
-    lieu: "la photo n° 1, celle du foulard rouge, en bas à gauche",
     video: "videos/marie-1.mp4",
     theme: "aventure",
     neige: true
@@ -41,9 +40,8 @@ window.CADEAUX = {
     message: "Sous la mer, quelque chose t'attend.",
     signature: "Indice 2 sur 5",
     invite: "Touche le sceau · monte le son",
-    fin: "Retiens bien ta lettre. Prochaine étape : la photo n° 3, celle du village blanc, en haut à gauche.",
+    fin: "Retiens bien ta lettre et note-la sur ta carte, puis suis les pattes.",
     etape: 2,
-    lieu: "la photo n° 2, celle face à la mer, en bas à droite",
     video: "videos/marie-2.mp4",
     theme: "aventure",
     neige: true
@@ -54,9 +52,8 @@ window.CADEAUX = {
     message: "Quand la nuit tombe, suis les pattes dorées.",
     signature: "Indice 3 sur 5",
     invite: "Touche le sceau · monte le son",
-    fin: "Retiens bien ta lettre. Prochaine étape : la photo n° 4, celle du concert, en bas au milieu.",
+    fin: "Retiens bien ta lettre et note-la sur ta carte, puis suis les pattes.",
     etape: 3,
-    lieu: "la photo n° 3, celle du village blanc, en haut à gauche",
     video: "videos/marie-3.mp4",
     theme: "aventure",
     neige: true
@@ -67,9 +64,8 @@ window.CADEAUX = {
     message: "Et si le temps s'arrêtait, juste pour nous ?",
     signature: "Indice 4 sur 5",
     invite: "Touche le sceau · monte le son",
-    fin: "Retiens bien ta lettre. Prochaine étape : la photo n° 5, celle de la plage, en haut à droite.",
+    fin: "Retiens bien ta lettre et note-la sur ta carte, puis suis les pattes.",
     etape: 4,
-    lieu: "la photo n° 4, celle du concert, en bas au milieu",
     video: "videos/marie-4.mp4",
     theme: "aventure",
     neige: true
@@ -80,9 +76,8 @@ window.CADEAUX = {
     message: "Une île, une tempête, et un guide à quatre pattes.",
     signature: "Indice 5 sur 5",
     invite: "Touche le sceau · monte le son",
-    fin: "Tu as tes cinq lettres ! Le dernier coffre t'attend sur la photo du milieu, en haut.",
+    fin: "Retiens bien ta dernière lettre et note-la sur ta carte. Le grand coffre t'attend.",
     etape: 5,
-    lieu: "la photo n° 5, celle de la plage, en haut à droite",
     video: "videos/marie-5.mp4",
     theme: "aventure",
     neige: true
