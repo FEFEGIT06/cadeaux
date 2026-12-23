@@ -41,7 +41,7 @@ marie: {
   message: "Un petit souvenir rien que pour toi. Monte le son !",
   signature: "Joyeux Noël",
   video: "videos/marie.mp4",
-  theme: "noel",      // noel, nuit, doux, sobre ou apocalypse
+  theme: "noel",      // noel, nuit, doux, sobre, apocalypse ou aventure
   format: "horizontal", // facultatif, la page le devine seule
   neige: true         // false pour enlever la neige (cendres en apocalypse)
 },
@@ -49,11 +49,14 @@ marie: {
 
 Garde bien les guillemets et la virgule à la fin de chaque ligne. Pour ajouter un 3e cadeau, copie un bloc entier et change le nom devant les deux-points (par exemple `maman:`).
 
+**Verrouiller un cadeau par un mot secret :** la ligne `code` contient l'empreinte du mot, pas le mot lui-même. Pour en changer, demande à Claude. C'est un verrou de jeu : quelqu'un qui fouille le dépôt public peut quand même trouver la vidéo.
+
 ## 4. Les adresses à écrire sur les puces
 
 Une adresse par cadeau, avec le nom du cadeau après le `#` :
 
-- Marie : `https://fefegit06.github.io/cadeaux/#marie`
+- Marie, les 5 indices : `https://fefegit06.github.io/cadeaux/#marie-1` à `#marie-5`
+- Marie, la photo à code : `https://fefegit06.github.io/cadeaux/#marie`
 - Collègue : `https://fefegit06.github.io/cadeaux/#collegue`
 
 **Teste l'adresse dans le navigateur de ton téléphone avant d'écrire la puce.**
