@@ -41,7 +41,7 @@ marie: {
   message: "Un petit souvenir rien que pour toi. Monte le son !",
   signature: "Joyeux Noël",
   video: "videos/marie.mp4",
-  theme: "noel",      // noel, nuit, doux, sobre ou apocalypse
+  theme: "noel",      // noel, nuit, doux, sobre, apocalypse ou mission
   format: "horizontal", // facultatif, la page le devine seule
   neige: true         // false pour enlever la neige (cendres en apocalypse)
 },
@@ -55,6 +55,7 @@ Une adresse par cadeau, avec le nom du cadeau après le `#` :
 
 - Marie : `https://fefegit06.github.io/cadeaux/#marie`
 - Collègue : `https://fefegit06.github.io/cadeaux/#collegue`
+- Dylan : `https://fefegit06.github.io/cadeaux/#dylan`
 
 **Teste l'adresse dans le navigateur de ton téléphone avant d'écrire la puce.**
 
