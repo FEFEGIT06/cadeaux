@@ -16,6 +16,11 @@ body.sobre{--bg:#ffffff;--bg2:#e9e9e6;--ink:#151515;--acc:#151515;--soft:rgba(21
 body.apocalypse{--bg:#3a352c;--bg2:#0d0c0a;--ink:#ece6d6;--acc:#9eff1f;--soft:rgba(236,230,214,.75);--flake:#b9b4a8}
 body.apocalypse h1{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(52px,15vw,88px);letter-spacing:.02em;text-transform:uppercase;max-width:none;text-shadow:0 0 24px rgba(158,255,31,.35)}
 body.apocalypse #signature{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.06em}
+body.aventure{--bg:#5a1226;--bg2:#160709;--ink:#fbeed2;--acc:#e9b949;--soft:rgba(251,238,210,.8);--flake:#f3cf72}
+body.aventure h1{color:var(--acc);max-width:14ch;text-shadow:0 2px 22px rgba(233,185,73,.35)}
+body.aventure #accueil{gap:clamp(12px,3.2vh,28px)}
+body.aventure #play{flex:none;margin:8px 0;background:radial-gradient(circle at 35% 28%,#ffe9a8,#e0a93a 48%,#8f5a14);color:#4a2508;box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 7px rgba(74,37,8,.35),inset 0 0 0 10px rgba(255,236,176,.55)}
+body.aventure #play svg{width:78px;height:78px;margin:0}
 body.mission{--bg:#16202c;--bg2:#05080c;--ink:#efe6cc;--acc:#efe6cc;--soft:rgba(239,230,204,.86);--rouge:#e5483a;--flake:#ff8a3c}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
@@ -46,6 +51,25 @@ video{width:100%;height:100%;object-fit:contain;background:#000}
 #tourne{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);z-index:5;background:rgba(0,0,0,.7);color:#fff;padding:10px 18px;border-radius:30px;font-weight:700;display:none;align-items:center;gap:10px;white-space:nowrap}
 #tourne.on{display:flex}
 #tourne svg{width:24px;height:24px}
+#coffre{display:none;flex-direction:column;align-items:center;gap:20px}
+body.verrou #coffre{display:flex}
+#passer{display:none;background:none;border:0;color:var(--soft);font:700 15px Nunito,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px 12px;cursor:pointer}
+body.attente #passer{display:block}
+body.attente #play,body.attente #invite,body.attente #garder{display:none!important}
+#finTxt{max-width:22ch}
+body.aventure #fin{background:rgba(22,7,9,.9)}
+body.aventure #finTxt{font-size:25px!important;line-height:1.3;max-width:24ch}
+body.verrou #play,body.verrou #invite,body.verrou #garder{display:none!important}
+#cases{position:relative;display:flex;gap:10px}
+#cases span{width:52px;height:66px;border-radius:10px;border:2px solid var(--acc);background:rgba(0,0,0,.28);color:var(--acc);font:38px/62px "DM Serif Display",Georgia,serif;text-align:center}
+#cases span.ici{box-shadow:0 0 0 4px rgba(233,185,73,.3)}
+#code{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:18px;border:0;cursor:pointer}
+#ouvrir{font:700 17px Nunito,sans-serif;padding:14px 30px;border-radius:40px;border:0;background:var(--acc);color:var(--bg2);min-height:48px;cursor:pointer}
+#ouvrir:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#rate{min-height:1.5em;color:var(--ink);font-weight:700}
+#cases.non{animation:non .45s}
+@keyframes non{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@media (prefers-reduced-motion:reduce){#cases.non{animation:none}}
 #fond{position:fixed;inset:0;z-index:0;display:none;background-position:center;background-size:cover}
 #fond.on{display:block}
 #fond::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,8,12,.25),rgba(5,8,12,.5) 45%,rgba(5,8,12,.92))}
@@ -95,8 +119,14 @@ body.mission #finTxt{font-family:'Bebas Neue',Impact,sans-serif!important;font-s
   <button id="play" aria-label="Toucher pour lancer la vidéo">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
   </button>
+  <form id="coffre" autocomplete="off">
+    <div id="cases"><input id="code" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Le mot secret"></div>
+    <button id="ouvrir">Ouvrir le coffre</button>
+    <p id="rate" role="status"></p>
+  </form>
   <p id="invite">Toucher pour lancer · monte le son</p>
   <p id="signature"></p>
+  <button id="passer">Regarder quand même</button>
   <button id="garder">Enregistrer la vidéo dans mes photos</button>
   <p id="erreur">Ce cadeau est introuvable. Vérifie la fin de l'adresse (#nom).</p>
 </main>
@@ -123,6 +153,7 @@ body.mission #finTxt{font-family:'Bebas Neue',Impact,sans-serif!important;font-s
   function charger() {
     const id = (location.hash.slice(1) || new URLSearchParams(location.search).get('c') || window.CADEAU_PAR_DEFAUT || '').toLowerCase();
     c = (window.CADEAUX || {})[id];
+    document.body.classList.remove('verrou', 'attente');
     if (!c) { boutons().forEach(b => b.style.display = 'none'); $('erreur').style.display = 'block'; $('play').style.display = 'none'; $('invite').style.display = 'none'; return; }
     $('erreur').style.display = 'none'; $('play').style.display = ''; $('invite').style.display = '';
     document.body.className = c.theme || 'noel';
@@ -134,14 +165,81 @@ body.mission #finTxt{font-family:'Bebas Neue',Impact,sans-serif!important;font-s
     $('consigneTxt').textContent = c.consigne || ''; $('consigne').classList.toggle('on', !!c.consigne);
     $('fond').style.backgroundImage = c.fond ? `url("${c.fond}")` : ''; $('fond').classList.toggle('on', !!c.fond);
     $('signature').textContent = c.signature || '';
-    $('finTxt').textContent = c.signature || c.titre || '';
+    $('finTxt').textContent = c.fin || c.signature || c.titre || '';
     document.title = c.titre || 'Un cadeau pour toi';
-    v.src = c.video;
+    $('play').innerHTML = c.theme === 'aventure' ? PATTE : TRIANGLE;
+    verrouiller(id);
+    ordre();
     fichier = null; prep = null; texte();
     boutons().forEach(b => b.style.display = c.telechargement === false ? 'none' : '');
     majInvite();
     neige(c.neige !== false);
   }
+
+  const TRIANGLE = $('play').innerHTML;
+  const PATTE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="4.9" cy="11.2" rx="2" ry="2.7" transform="rotate(-22 4.9 11.2)"/><ellipse cx="9.2" cy="6.5" rx="2.1" ry="3" transform="rotate(-6 9.2 6.5)"/><ellipse cx="14.8" cy="6.5" rx="2.1" ry="3" transform="rotate(6 14.8 6.5)"/><ellipse cx="19.1" cy="11.2" rx="2" ry="2.7" transform="rotate(22 19.1 11.2)"/><path d="M12 11.3c-3 0-5.7 3.4-5.7 6.2 0 1.9 1.3 2.8 2.8 2.8 1.2 0 1.9-.5 2.9-.5s1.7.5 2.9.5c1.5 0 2.8-.9 2.8-2.8 0-2.8-2.7-6.2-5.7-6.2z"/></svg>';
+
+  // Chasse au trésor : le téléphone retient la dernière étape vue (90 % de la vidéo)
+  // et propose la bonne photo si on en saute une
+  const vue = () => { try { return +localStorage.getItem('etape') || 0; } catch (e) { return 0; } };
+  function ordre() {
+    const suivante = vue() + 1;
+    if (!c.etape || c.etape <= suivante) return;
+    const s = Object.values(window.CADEAUX).find(x => x.etape === suivante);
+    if (!s) return;
+    document.body.classList.add('attente');
+    $('titre').textContent = 'Pas si vite !';
+    $('message').textContent = 'Regarde d\'abord ' + s.lieu + '.';
+  }
+  $('passer').addEventListener('click', () => {
+    document.body.classList.remove('attente');
+    $('titre').textContent = c.titre || ''; $('message').textContent = c.message || '';
+  });
+  v.addEventListener('timeupdate', () => {
+    if (c && c.etape > vue() && v.duration && v.currentTime > v.duration * .9) { try { localStorage.setItem('etape', c.etape); } catch (e) {} }
+  });
+
+  // Cadeau verrouillé : "code" dans cadeaux.js contient l'empreinte SHA-256 de « identifiant:MOT »,
+  // et la vidéo n'est chargée qu'une fois le bon mot trouvé
+  let cle = '';
+  function verrouiller(id) {
+    cle = id;
+    document.body.classList.toggle('verrou', !!c.code);
+    if (!c.code) { v.src = c.video; return; }
+    v.removeAttribute('src'); v.load();
+    $('cases').querySelectorAll('span').forEach(s => s.remove());
+    for (let i = 0; i < (c.lettres || 5); i++) $('cases').insertBefore(document.createElement('span'), $('code'));
+    $('code').value = ''; $('rate').textContent = ''; cases();
+  }
+  const mot = () => $('code').value.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, c.lettres || 5);
+  function cases() {
+    const m = mot();
+    $('cases').querySelectorAll('span').forEach((s, i) => {
+      s.textContent = m[i] || '';
+      s.classList.toggle('ici', document.activeElement === $('code') && i === Math.min(m.length, (c.lettres || 5) - 1));
+    });
+  }
+  async function essayer(e) {
+    e.preventDefault();
+    const id = cle, m = mot();
+    if (m.length < (c.lettres || 5)) { $('rate').textContent = 'Il manque des lettres'; return; }
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id + ':' + m));
+    if (id !== cle) return;
+    if ([...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('') !== c.code) {
+      $('rate').textContent = 'Le coffre reste fermé. Essaie un autre ordre.';
+      $('cases').classList.remove('non'); void $('cases').offsetWidth; $('cases').classList.add('non');
+      return;
+    }
+    $('code').blur();
+    document.body.classList.remove('verrou');
+    $('titre').textContent = c.titreOuvert || c.titre || '';
+    $('message').textContent = c.messageOuvert || '';
+    v.src = c.video;
+  }
+  $('coffre').addEventListener('submit', essayer);
+  $('code').addEventListener('input', () => { $('code').value = mot(); $('rate').textContent = ''; cases(); });
+  $('code').addEventListener('focus', cases);
+  $('code').addEventListener('blur', cases);
 
   // Vidéo horizontale : réglage "format" dans cadeaux.js, sinon détection automatique
   const horizontale = () => c && (c.format ? c.format === 'horizontal' : v.videoWidth > v.videoHeight);

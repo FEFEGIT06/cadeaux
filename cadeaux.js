@@ -7,7 +7,7 @@
 //  le dossier "videos" en gardant le même nom. La puce ne
 //  change jamais.
 //
-//  Thèmes disponibles : "noel", "nuit", "doux", "sobre", "apocalypse", "mission"
+//  Thèmes disponibles : "noel", "nuit", "doux", "sobre", "apocalypse", "aventure", "mission"
 //  Format : la page devine seule si la vidéo est verticale ou
 //  horizontale. Tu peux le forcer avec format: "horizontal".
 //  telechargement: false enlève le bouton « Enregistrer la vidéo ».
@@ -15,16 +15,90 @@
 //  des braises en mission).
 //  Facultatif : surtitre, consigne, invite (texte sous le bouton)
 //  et fond (image de fond).
+//  Facultatif aussi : fin (texte après la vidéo), code (mot secret, voir
+//  le guide), etape et lieu (chasse au trésor à suivre dans l'ordre).
 // ============================================================
 
 window.CADEAUX = {
 
+  // --- La chasse au trésor de Marie : 5 indices, puis la photo à code ---
+
+  "marie-1": {
+    titre: "Les Sables",
+    message: "Le désert cache un premier coffre.",
+    signature: "Indice 1 sur 5",
+    invite: "Touche le sceau · monte le son",
+    fin: "Retiens bien ta lettre. Prochaine étape : la photo n° 2, celle face à la mer, en bas à droite.",
+    etape: 1,
+    lieu: "la photo n° 1, celle du foulard rouge, en bas à gauche",
+    video: "videos/marie-1.mp4",
+    theme: "aventure",
+    neige: true
+  },
+
+  "marie-2": {
+    titre: "La Cité Engloutie",
+    message: "Sous la mer, quelque chose t'attend.",
+    signature: "Indice 2 sur 5",
+    invite: "Touche le sceau · monte le son",
+    fin: "Retiens bien ta lettre. Prochaine étape : la photo n° 3, celle du village blanc, en haut à gauche.",
+    etape: 2,
+    lieu: "la photo n° 2, celle face à la mer, en bas à droite",
+    video: "videos/marie-2.mp4",
+    theme: "aventure",
+    neige: true
+  },
+
+  "marie-3": {
+    titre: "Le Village",
+    message: "Quand la nuit tombe, suis les pattes dorées.",
+    signature: "Indice 3 sur 5",
+    invite: "Touche le sceau · monte le son",
+    fin: "Retiens bien ta lettre. Prochaine étape : la photo n° 4, celle du concert, en bas au milieu.",
+    etape: 3,
+    lieu: "la photo n° 3, celle du village blanc, en haut à gauche",
+    video: "videos/marie-3.mp4",
+    theme: "aventure",
+    neige: true
+  },
+
+  "marie-4": {
+    titre: "Le Temps Suspendu",
+    message: "Et si le temps s'arrêtait, juste pour nous ?",
+    signature: "Indice 4 sur 5",
+    invite: "Touche le sceau · monte le son",
+    fin: "Retiens bien ta lettre. Prochaine étape : la photo n° 5, celle de la plage, en haut à droite.",
+    etape: 4,
+    lieu: "la photo n° 4, celle du concert, en bas au milieu",
+    video: "videos/marie-4.mp4",
+    theme: "aventure",
+    neige: true
+  },
+
+  "marie-5": {
+    titre: "L'Île Interdite",
+    message: "Une île, une tempête, et un guide à quatre pattes.",
+    signature: "Indice 5 sur 5",
+    invite: "Touche le sceau · monte le son",
+    fin: "Tu as tes cinq lettres ! Le dernier coffre t'attend sur la photo du milieu, en haut.",
+    etape: 5,
+    lieu: "la photo n° 5, celle de la plage, en haut à droite",
+    video: "videos/marie-5.mp4",
+    theme: "aventure",
+    neige: true
+  },
+
   marie: {
-    titre: "Pour Marie",
-    message: "Un petit souvenir rien que pour toi. Monte le son !",
+    titre: "Le dernier coffre",
+    message: "Cinq coffres, cinq lettres. Trouve le mot qui ouvre le dernier.",
+    titreOuvert: "Il est ouvert !",
+    messageOuvert: "Bravo. Ce qu'il contient est pour toi.",
     signature: "Joyeux Noël",
-    video: "videos/exemple.mp4",   // plus tard : "videos/marie.mp4"
-    theme: "noel",
+    invite: "Touche le sceau · monte le son",
+    code: "ae0820d7ca972163644122646d3caa1aa8c96e5f22194c12b78e0cefee5395bb",
+    lettres: 5,
+    video: "videos/marie.mp4",
+    theme: "aventure",
     neige: true
   },
 
