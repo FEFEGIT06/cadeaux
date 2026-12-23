@@ -7,13 +7,16 @@
 //  le dossier "videos" en gardant le même nom. La puce ne
 //  change jamais.
 //
-//  Thèmes disponibles : "noel", "nuit", "doux", "sobre", "apocalypse", "aventure"
+//  Thèmes disponibles : "noel", "nuit", "doux", "sobre", "apocalypse", "aventure", "mission"
 //  Format : la page devine seule si la vidéo est verticale ou
 //  horizontale. Tu peux le forcer avec format: "horizontal".
 //  telechargement: false enlève le bouton « Enregistrer la vidéo ».
-//  invite et fin (facultatifs) : textes sous le bouton et après la vidéo.
-//  code : cadeau verrouillé par un mot secret (voir le guide).
-//  neige: true fait tomber de la neige (des cendres en apocalypse).
+//  neige: true fait tomber de la neige (des cendres en apocalypse,
+//  des braises en mission).
+//  Facultatif : surtitre, consigne, invite (texte sous le bouton)
+//  et fond (image de fond).
+//  Facultatif aussi : fin (texte après la vidéo), code (mot secret, voir
+//  le guide), etape et lieu (chasse au trésor à suivre dans l'ordre).
 // ============================================================
 
 window.CADEAUX = {
@@ -25,7 +28,9 @@ window.CADEAUX = {
     message: "Le désert cache un premier coffre.",
     signature: "Indice 1 sur 5",
     invite: "Touche le sceau · monte le son",
-    fin: "Retiens bien ta lettre, puis cherche la photo suivante.",
+    fin: "Retiens bien ta lettre. Prochaine étape : la photo n° 2, celle face à la mer, en bas à droite.",
+    etape: 1,
+    lieu: "la photo n° 1, celle du foulard rouge, en bas à gauche",
     video: "videos/marie-1.mp4",
     theme: "aventure",
     neige: true
@@ -36,7 +41,9 @@ window.CADEAUX = {
     message: "Sous la mer, quelque chose t'attend.",
     signature: "Indice 2 sur 5",
     invite: "Touche le sceau · monte le son",
-    fin: "Retiens bien ta lettre, puis cherche la photo suivante.",
+    fin: "Retiens bien ta lettre. Prochaine étape : la photo n° 3, celle du village blanc, en haut à gauche.",
+    etape: 2,
+    lieu: "la photo n° 2, celle face à la mer, en bas à droite",
     video: "videos/marie-2.mp4",
     theme: "aventure",
     neige: true
@@ -47,7 +54,9 @@ window.CADEAUX = {
     message: "Quand la nuit tombe, suis les pattes dorées.",
     signature: "Indice 3 sur 5",
     invite: "Touche le sceau · monte le son",
-    fin: "Retiens bien ta lettre, puis cherche la photo suivante.",
+    fin: "Retiens bien ta lettre. Prochaine étape : la photo n° 4, celle du concert, en bas au milieu.",
+    etape: 3,
+    lieu: "la photo n° 3, celle du village blanc, en haut à gauche",
     video: "videos/marie-3.mp4",
     theme: "aventure",
     neige: true
@@ -58,7 +67,9 @@ window.CADEAUX = {
     message: "Et si le temps s'arrêtait, juste pour nous ?",
     signature: "Indice 4 sur 5",
     invite: "Touche le sceau · monte le son",
-    fin: "Retiens bien ta lettre, puis cherche la photo suivante.",
+    fin: "Retiens bien ta lettre. Prochaine étape : la photo n° 5, celle de la plage, en haut à droite.",
+    etape: 4,
+    lieu: "la photo n° 4, celle du concert, en bas au milieu",
     video: "videos/marie-4.mp4",
     theme: "aventure",
     neige: true
@@ -69,7 +80,9 @@ window.CADEAUX = {
     message: "Une île, une tempête, et un guide à quatre pattes.",
     signature: "Indice 5 sur 5",
     invite: "Touche le sceau · monte le son",
-    fin: "Retiens bien ta lettre, puis cherche la photo suivante.",
+    fin: "Tu as tes cinq lettres ! Le dernier coffre t'attend sur la photo du milieu, en haut.",
+    etape: 5,
+    lieu: "la photo n° 5, celle de la plage, en haut à droite",
     video: "videos/marie-5.mp4",
     theme: "aventure",
     neige: true
@@ -96,6 +109,20 @@ window.CADEAUX = {
     video: "videos/collegue.mp4",
     format: "horizontal",
     theme: "apocalypse",
+    neige: true
+  },
+
+  dylan: {
+    surtitre: "Ordre de mission",
+    titre: "Call of Dylan",
+    message: "Soldat, on a besoin de toi sur le terrain. Toi seul peux réussir.",
+    consigne: "Tourne ton téléphone et monte le son",
+    invite: "Lancer la mission",
+    signature: "Joyeux Noël, soldat",
+    video: "videos/dylan.mp4",
+    fond: "images/dylan.jpg",
+    format: "horizontal",
+    theme: "mission",
     neige: true
   }
 
