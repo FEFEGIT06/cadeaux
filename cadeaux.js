@@ -128,7 +128,7 @@ window.CADEAUX = {
     message: "Cette aventure est trop grande pour un petit écran. Mets‑la d'abord sur la télé avec AirPlay.",
     invite: "Puis lance la vidéo",
     fin: "Joyeux Noël, les héros !",
-    video: "videos/heros.mp4",
+    video: "videos/heros-h264.mp4",
     format: "horizontal",
     fond: "images/heros.jpg",
     theme: "heros",
