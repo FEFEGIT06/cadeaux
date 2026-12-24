@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="robots" content="noindex">
 <title>Mission secrète</title>
-<meta name="claude:search" content="Jeu d'aventure de Noël pour téléphone, à un joueur, style bande dessinée de super-héros. Un jeune héros saxophoniste court sur les toits, saute, repousse des robots avec sa musique, libère trois équipiers et affronte un boss, puis décode un message secret.">
+<meta name="claude:search" content="Jeu d'aventure de Noël pour téléphone, à un joueur, style bande dessinée de super-héros. Un jeune héros saxophoniste court sur les toits, saute, repousse des robots avec sa musique, libère trois équipiers et affronte un boss, puis débloque un message à décoder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
 
 /* Héros libéré */
 #carte{background:var(--c);justify-content:center;gap:clamp(12px,2.8dvh,26px);padding:20px;overflow:hidden}
-#carte::before,#fin::before,#finale::before{content:"";position:absolute;inset:-60%;z-index:-1;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 7.5deg,transparent 7.5deg 15deg)}
+#carte::before{content:"";position:absolute;inset:-60%;z-index:-1;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 7.5deg,transparent 7.5deg 15deg)}
 #carte .ico{width:min(40vw,20dvh);height:min(40vw,20dvh);color:var(--encre)}
 #carte[data-h=coq] .ico{color:#fff}
 #carte h2{font-size:clamp(38px,11.5vw,60px);max-width:10ch;color:#fff}
@@ -64,37 +64,9 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
 #arret h2{font-size:58px;color:var(--jaune)}
 #passer{min-height:44px;text-decoration:underline;text-underline-offset:4px}
 
-/* Remettre le message dans l'ordre */
-#finale{background:var(--bleu);justify-content:space-evenly;gap:12px;padding:16px;overflow:hidden}
-#finale h2{font-size:clamp(32px,9.6vw,52px);color:var(--jaune)}
-#cases{display:flex;flex-direction:column;gap:7px;width:min(100%,340px)}
-.case{height:clamp(38px,6.6dvh,54px);border:3px dashed rgba(255,255,255,.75);background:rgba(10,15,42,.45);display:grid;place-items:center;font:clamp(25px,4.4dvh,34px)/1 Bangers,Impact,sans-serif;letter-spacing:.03em}
-.case.ok{background:#fff;color:var(--encre);border:3px solid var(--encre)}
-#pieces{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,420px)}
-.piece{background:var(--c);color:var(--encre);border:4px solid var(--encre);border-radius:8px;box-shadow:4px 4px 0 var(--encre);padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:5px}
-.piece[data-h=coq]{color:#fff}.piece .ico{width:7dvh;height:7dvh}.piece b{font:clamp(22px,6.6vw,30px)/1 Bangers,Impact,sans-serif;letter-spacing:.03em}
-.piece:disabled{visibility:hidden}.piece.non{animation:non .4s}
-@keyframes non{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
-
-/* Message décodé */
-#fin{background:var(--jaune);justify-content:space-evenly;gap:12px;padding:18px;overflow:hidden auto}
-#fin::before{background:repeating-conic-gradient(#ffb800 0 7.5deg,transparent 7.5deg 15deg);position:fixed}
-#fin h2{font-size:30px;color:#fff}
-#phrase{display:flex;flex-direction:column;align-items:center;gap:4px}
-#phrase b{font:clamp(52px,16.5vw,96px)/.98 Bangers,Impact,sans-serif;color:#fff;-webkit-text-stroke:10px var(--encre);paint-order:stroke fill;animation:claque .45s both cubic-bezier(.2,1.6,.4,1)}
-#phrase b:nth-child(odd){rotate:-3deg}#phrase b:nth-child(even){rotate:2deg}
-#phrase b:nth-child(n+3){color:var(--rouge);-webkit-text-stroke-color:#fff}
-@keyframes claque{0%{opacity:0;transform:scale(2.6)}100%{opacity:1;transform:none}}
-#grandcoq{width:min(48vw,26dvh);height:min(48vw,26dvh);color:var(--rouge);animation:coq 1.2s 2.6s ease-in-out infinite alternate;flex:none}
-@keyframes coq{to{transform:scale(1.12) rotate(-4deg)}}
-#fin .pied{display:flex;flex-direction:column;align-items:center;gap:10px}
-#fin .lien{min-height:44px;padding:0 14px;color:var(--encre);text-decoration:underline;text-underline-offset:4px}
-#aide{font-size:16px;text-align:left;text-wrap:pretty}
-#aide[hidden]{display:none}
-@media (max-height:760px){#fin.aidee #grandcoq{display:none}}
 @media (orientation:landscape) and (max-height:520px){#paysage{display:grid!important}}
 #paysage{display:none;position:fixed;inset:0;z-index:9;background:var(--nuit);place-items:center;font:34px/1.1 Bangers,Impact,sans-serif;text-align:center;padding:20px}
-@media (prefers-reduced-motion:reduce){#grandcoq,#phrase b{animation:none}}
+
 </style>
 </head>
 <body>
@@ -130,31 +102,13 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
   <i class="ico"></i>
   <h2 id="libre"></h2>
   <p class="bulle" id="pouvoir"></p>
-  <div id="gain"><span>Morceau du message</span><b class="mot" id="mot"></b></div>
+  <div id="gain"><span>Sa ligne du code secret</span><b class="mot" id="mot"></b></div>
   <button class="gros" id="suite"></button>
-</section>
-
-<section id="finale" class="ecran">
-  <h2 id="ftitre"></h2>
-  <p class="bulle" id="fregle"></p>
-  <div id="cases"></div>
-  <div id="pieces"></div>
-</section>
-
-<section id="fin" class="ecran">
-  <h2 id="fintitre"></h2>
-  <div id="phrase"></div>
-  <i class="ico" id="grandcoq" data-h="coq"></i>
-  <div class="pied">
-    <button class="gros" id="indice">Un indice ?</button>
-    <p class="bulle" id="aide" hidden></p>
-    <button class="lien" id="rejouer">Recommencer la mission</button>
-  </div>
 </section>
 
 <div id="paysage">Remets le téléphone debout</div>
 
-<script src="mission.js?v=2"></script>
-<script src="jeu.js?v=2"></script>
+<script src="mission.js?v=3"></script>
+<script src="jeu.js?v=3"></script>
 </body>
 </html>
