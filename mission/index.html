@@ -42,7 +42,7 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
 .mot{font:34px/1 Bangers,Impact,sans-serif;letter-spacing:.03em;padding:11px 18px 9px;border:3px solid var(--encre);background:#fff;color:var(--encre);transform:rotate(-2deg)}
 
 /* Aventure */
-#jeu{background:var(--nuit)}
+#jeu{background:var(--nuit);width:min(100%,64dvh);margin:0 auto}
 #zone{position:absolute;inset:0;touch-action:none}
 #toile{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #pause{position:absolute;top:8px;right:8px;width:48px;height:48px;z-index:4;display:grid;place-items:center}
@@ -53,6 +53,7 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
 @keyframes appel{to{transform:scale(1.16)}}
 #bsaxo{left:18px}#bsaut{right:18px;background:var(--rouge);color:#fff}
 .cmd .ico{width:56px;height:56px}.cmd svg{width:52px;height:52px}
+#bsuper{left:0;right:0;margin:auto;pointer-events:auto;background:#19c3e6;outline:5px solid #fff;animation:appel .45s ease-in-out infinite alternate}#bsuper[hidden]{display:none}
 #bulle{position:absolute;left:0;right:0;margin:auto;width:max-content;max-width:88%;top:21%;z-index:3;pointer-events:none;font-size:20px}
 #bulle:empty{display:none}
 #cri{position:absolute;left:6px;right:6px;top:27%;font-size:clamp(42px,13vw,76px);color:var(--jaune);pointer-events:none;opacity:0;z-index:3}
@@ -104,6 +105,7 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
     <h1 id="titre"></h1>
     <p class="bulle" id="intro"></p>
     <button class="gros" id="accepter"></button>
+    <button class="bulle" id="zero" hidden>Tout recommencer</button>
   </div>
 </main>
 
@@ -114,6 +116,7 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
     <div id="cri" class="bd"></div>
     <div class="cmd" id="bsaxo" data-h="saxo"><i class="ico"></i></div>
     <div class="cmd" id="bsaut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M4.500 11.500L12 4l7.500 7.500"/></svg></div>
+    <button class="cmd" id="bsuper" aria-label="Super solo" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.500l3.200 6.900 7.500.9-5.500 5.200 1.400 7.500L12 18.300 5.400 22l1.400-7.500L1.300 9.300l7.500-.9z"/></svg></button>
   </div>
   <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="#fff" stroke="#0a0f2a" stroke-width="2"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
   <div id="arret" hidden>
@@ -151,7 +154,7 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
 
 <div id="paysage">Remets le téléphone debout</div>
 
-<script src="mission.js"></script>
-<script src="jeu.js"></script>
+<script src="mission.js?v=2"></script>
+<script src="jeu.js?v=2"></script>
 </body>
 </html>
