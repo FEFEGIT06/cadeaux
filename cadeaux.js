@@ -7,7 +7,7 @@
 //  le dossier "videos" en gardant le même nom. La puce ne
 //  change jamais.
 //
-//  Thèmes disponibles : "noel", "nuit", "doux", "sobre", "apocalypse", "aventure", "mission"
+//  Thèmes disponibles : "noel", "nuit", "doux", "sobre", "apocalypse", "aventure", "mission", "heros"
 //  Format : la page devine seule si la vidéo est verticale ou
 //  horizontale. Tu peux le forcer avec format: "horizontal".
 //  telechargement: false enlève le bouton « Enregistrer la vidéo ».
@@ -15,6 +15,7 @@
 //  des braises en mission).
 //  Facultatif : surtitre, consigne, invite (texte sous le bouton)
 //  et fond (image de fond).
+//  tele: true ajoute un bouton pour envoyer la vidéo sur la télé (AirPlay).
 //  Facultatif aussi : fin (texte après la vidéo), code (mot secret, voir
 //  le guide), etape (chasse au trésor à suivre dans l'ordre).
 // ============================================================
@@ -119,6 +120,19 @@ window.CADEAUX = {
     format: "horizontal",
     theme: "mission",
     neige: true
+  },
+
+  // Vidéo d'exemple en attendant la vraie : elle ira dans videos/heros.mp4
+  heros: {
+    titre: "Héros, en place !",
+    message: "Cette aventure est trop grande pour un petit écran. Mets‑la d'abord sur la télé avec AirPlay.",
+    invite: "Puis lance la vidéo",
+    fin: "Joyeux Noël, les héros !",
+    video: "videos/exemple-horizontal.mp4",
+    fond: "images/heros.jpg",
+    theme: "heros",
+    tele: true,
+    neige: false
   }
 
 };
