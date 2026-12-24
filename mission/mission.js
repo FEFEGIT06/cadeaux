@@ -10,6 +10,8 @@ window.MISSION = {
   bouton: "J'accepte !",
   continuer: "Reprendre la mission",
 
+  noms: { chef: "Le cuisinier", coq: "Le rugbyman", saxo: "Le musicien", dj: "La DJ" },
+
   niveaux: [
     { nom: "Les toits du village", heros: "chef", code: "EK★WDBT",
       libre: "Le chef est libre !", pouvoir: "Il te cuisine un repas de champion : tu as un cœur de plus." },
@@ -18,14 +20,15 @@ window.MISSION = {
     { nom: "Le quartier électro", heros: "dj", code: "HFOQV★X",
       libre: "La DJ est libre !", pouvoir: "Elle branche ton saxo sur sa sono : tu envoies trois ondes à la fois." },
     { nom: "Le Grand Silence", heros: "saxo", code: "CNJPYGI",
-      libre: "La musique est revenue !", pouvoir: "Le Grand Silence est vaincu. Il cachait la dernière ligne du code secret." }
+      libre: "Victoire !", pouvoir: "Un message secret t'attend. Ce tableau va te servir à le décoder." }
   ],
 
   enigme: {
     titre: "Le message codé",
-    intro: "Tu as les quatre lignes du code. Prends la photo des quatre héros et décode leur message.",
+    intro: "Les quatre héros t'ont laissé un message secret. Prends leur photo en main, et sers-toi du tableau gagné dans le jeu pour le lire.",
     bouton: "Décoder",
     regle: "Quel héros porte ce symbole sur la photo ? Sur sa ligne, touche la lettre au bon numéro.",
+    exemple: "Exemple : le rugbyman porte le coq. Sur sa ligne, au numéro 2, touche le A !",
     aide: "Regarde bien la ligne soulignée."
   },
 
