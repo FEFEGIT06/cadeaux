@@ -31,11 +31,21 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
 #scene{position:absolute;bottom:0;left:50%;width:max(100vw,56.25dvh);aspect-ratio:9/16;transform:translateX(-50%);background:url(images/heros.jpg) center/100% 100%}
 #ciel{position:relative;z-index:1;width:100%;padding:max(3dvh,20px) 18px 0;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.6dvh,24px)}
 
+/* Le héros parle */
+#dialogue{background:var(--bleu);justify-content:center;gap:clamp(20px,4dvh,38px);padding:22px;overflow:hidden}
+#dialogue::before{content:"";position:absolute;inset:-60%;z-index:-1;background:repeating-conic-gradient(rgba(255,255,255,.13) 0 7.5deg,transparent 7.5deg 15deg)}
+#dialogue>*{flex:none}
+#replique{position:relative;margin:0;background:#fff;color:var(--encre);border:4px solid var(--encre);border-radius:26px;box-shadow:6px 6px 0 var(--encre);padding:18px 22px 15px;max-width:11em;font:clamp(31px,9vw,46px)/1.05 Bangers,Impact,sans-serif;letter-spacing:.03em;text-wrap:balance;animation:claque .4s both cubic-bezier(.2,1.6,.4,1)}
+#replique::after{content:"";position:absolute;left:50%;bottom:-19px;width:30px;height:30px;margin-left:-15px;background:#fff;border:solid var(--encre);border-width:0 4px 4px 0;transform:rotate(45deg)}
+@keyframes claque{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+#heros1{height:min(46dvh,88vw);aspect-ratio:560/704;object-fit:cover;border:7px solid var(--encre);outline:5px solid #fff;outline-offset:-12px;box-shadow:8px 8px 0 var(--encre);transform:rotate(-2deg)}
+
 /* Héros libéré */
 #carte{background:var(--c);justify-content:center;gap:clamp(12px,2.8dvh,26px);padding:20px;overflow:hidden}
 #carte::before{content:"";position:absolute;inset:-60%;z-index:-1;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 7.5deg,transparent 7.5deg 15deg)}
-#carte .ico{width:min(36vw,16dvh);height:min(36vw,16dvh);color:var(--encre)}
+#carte .ico{width:min(40vw,20dvh);height:min(40vw,20dvh);color:var(--encre)}
 #carte[data-h=coq] .ico{color:#fff}
+#carte>*{flex:none}#carte>#portrait{flex:0 1 auto;min-height:80px;height:clamp(96px,calc(100dvh - 478px),40dvh);aspect-ratio:560/704;object-fit:cover;border:6px solid var(--encre);outline:5px solid #fff;outline-offset:-11px;box-shadow:7px 7px 0 var(--encre);transform:rotate(-3deg)}
 #carte h2{font-size:clamp(38px,11.5vw,60px);max-width:10ch;color:#fff}
 #gain span{color:var(--encre)}#carte[data-h=coq] #gain span{color:#fff}
 #gain{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -85,6 +95,12 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
   </div>
 </main>
 
+<section id="dialogue" class="ecran">
+  <p id="replique"></p>
+  <img id="heros1" src="images/portrait-saxo.jpg" alt="">
+  <button class="gros" id="partir"></button>
+</section>
+
 <section id="jeu" class="ecran">
   <div id="zone">
     <canvas id="toile"></canvas>
@@ -103,7 +119,7 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
 </section>
 
 <section id="carte" class="ecran">
-  <i class="ico"></i>
+  <img id="portrait" alt="">
   <h2 id="libre"></h2>
   <p class="bulle" id="pouvoir"></p>
   <div id="gain"><span id="gaintxt"></span><div id="tableau"></div></div>
@@ -112,7 +128,7 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
 
 <div id="paysage">Remets le téléphone debout</div>
 
-<script src="mission.js?v=5"></script>
-<script src="jeu.js?v=5"></script>
+<script src="mission.js?v=6"></script>
+<script src="jeu.js?v=6"></script>
 </body>
 </html>

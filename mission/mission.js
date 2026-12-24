@@ -10,6 +10,9 @@ window.MISSION = {
   bouton: "J'accepte !",
   continuer: "Reprendre la mission",
 
+  dialogue: "OK, je dois libérer tout le monde !",
+  depart: "C'est parti !",
+
   noms: { chef: "Le cuisinier", coq: "Le rugbyman", saxo: "Le musicien", dj: "La DJ" },
 
   niveaux: [
