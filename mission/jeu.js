@@ -1,11 +1,10 @@
-const M = window.MISSION, IDS = ['chef', 'coq', 'saxo', 'dj'];
+const M = window.MISSION;
 const $ = id => document.getElementById(id);
 const ENCRE = '#0a0f2a';
-const MOTS = Object.fromEntries(M.niveaux.map(n => [n.heros, n.mot]));
 
 // ---------- Avancement gardé si la page se recharge ----------
-const CLE = 'mission-aventure-2';
-let etape = 0; // 0 à 2 : niveaux, 3 : boss, 4 : message à décoder
+const CLE = 'mission-aventure-3';
+let etape = 0; // 0 à 2 : niveaux, 3 : boss, 4 : énigme débloquée
 try { etape = Math.min(4, +localStorage.getItem(CLE) || 0); } catch (e) {}
 const garder = () => { try { localStorage.setItem(CLE, etape); } catch (e) {} };
 
@@ -54,12 +53,12 @@ function accueil() {
   montrer('toit');
 }
 $('zero').addEventListener('click', () => { etape = 0; garder(); accueil(); });
-const continuer = () => { if (etape >= 4) finale(); else lancer(etape); };
+const continuer = () => { if (etape >= 4) location.href = '../enigme/#decode'; else lancer(etape); };
 $('accepter').addEventListener('click', () => { bien(); continuer(); });
 $('suite').addEventListener('click', () => { bien(); continuer(); });
 function carte(n) {
   const N = M.niveaux[n];
-  $('carte').dataset.h = N.heros; $('libre').textContent = N.libre; $('pouvoir').textContent = N.pouvoir; $('mot').textContent = N.mot;
+  $('carte').dataset.h = N.heros; $('libre').textContent = N.libre; $('pouvoir').textContent = N.pouvoir; $('mot').textContent = N.code;
   $('suite').textContent = n === 3 ? 'Décoder le message' : n === 2 ? 'Affronter le Grand Silence' : 'Niveau suivant';
   montrer('carte'); fanfare();
 }
@@ -77,20 +76,15 @@ addEventListener('contextmenu', e => e.preventDefault());
 //     x se compte depuis le début du trou, et k est un nuage d'orage.
 const NIVEAUX = [
   { v: 210, toits: [
-    [0, 980, 0, 'n330 h1@575 b640 a640 n800'], [85, 420, 0, 'n150'], [95, 640, -25, 'a200 b200 n420'],
-    [80, 720, 0, 'h2@330 r480 n600'], [100, 520, 25, 'a250 r380 s470 A560'], [150, 620, -20, 'r330 n420'], [165, 560, 0, 'F h3@-190 n120 b330 a330'],
-    [90, 640, -35, 'r300 n380 r540'], [105, 460, -60, 'n100 b300 a300'], [90, 620, -10, 'd330 n420 s580 A670'],
-    [150, 600, 10, 'r330 b460 a460'], [95, 760, 0, 'n120 C560']] },
+    [0, 980, 0, 'n330 h1@575 b640 a640 n800'], [85, 420, 0, 'n150'], [80, 720, 0, 'h2@330 r480 n600'], [100, 520, 25, 'a250 r380 s470 A560'],
+    [150, 600, -20, 'r330 n420'], [165, 560, 0, 'F h3@-190 n120 b330 a330'], [95, 760, 0, 'n120 d300 C560']] },
   { v: 232, toits: [
-    [0, 620, 0, 'n300 r480'], [110, 520, -30, 'b200 a200 r400'], [100, 420, -70, 'n100 d300'], [170, 560, -20, 'a-85 B300 a300 s510 A610'],
-    [160, 700, 10, 'F r300 r380 n450 b590'], [120, 300, -30, 'n80'], [110, 300, -75, 'n80'], [120, 640, -20, 'd260 b420 a420 s600 A700'],
-    [170, 620, 0, 'r300 B450 a450'], [100, 620, -20, 'F t420 n200'], [130, 420, -50, 'b210 a210'], [120, 700, 0, 'r250 d400 r560 s660 A760'],
-    [170, 480, -20, 'n200 t380'], [100, 780, 0, 'n120 C580']] },
+    [0, 620, 0, 'n300 r480'], [110, 520, -30, 'b200 a200 r400'], [150, 560, -20, 'B300 a300 s510 A610'], [160, 700, 10, 'F r300 r380 n450 b590'],
+    [120, 640, -20, 'd260 b420 a420'], [110, 620, -20, 'F t420 n200'], [120, 780, 0, 'n120 r330 C580']] },
   { v: 246, toits: [
-    [0, 640, 0, 'n250 r430 d560'], [120, 380, -20, 'm n100'], [120, 380, -40, 'm b210 a210'], [130, 700, 0, 't450 n200 r600'],
-    [190, 560, -20, 'F a-95 B280 a280 r470'], [115, 260, -50, 'm n70'], [125, 620, 0, 'F n120 r300 r420'],
-    [4300, 700, 0, 'V h6@20 n420@150 n640@240 d900@230 n1050@120 d1250@90 d1330@210 k1650@70 n1600@230 k1950@250 n1900@110 d2200@120 d2280@200 d2360@280 n2450@180 k2750@170 n2950@90 d3150@250 d3230@110 k3500@80 k3560@290 n3480@185 d3850@180 n3900@120 F'],
-    [120, 340, -40, 'm b190 a190'], [190, 640, -10, 'a-95 t420 B300'], [120, 800, 0, 'n120 r330 C600']] },
+    [0, 640, 0, 'n250 r430 d560'], [120, 380, -20, 'm n100'], [125, 500, 0, 'F n120 r300'],
+    [2750, 560, 0, 'V h6@20 n420@150 n640@240 d900@230 n1050@120 d1250@90 d1330@210 k1650@70 n1600@230 d1950@120 d2030@200 d2110@280 n2200@180 k2430@230 n2400@80 F n200'],
+    [120, 800, 0, 'n120 t380 C620']] },
   { v: 225, boss: true, toits: [[0, 4000, 0, 'n300']] }
 ];
 const DECORS = [
@@ -139,7 +133,7 @@ function lancer(n) {
   J = { n, D, toits: [], objets: [], aides: [], vols: [], mots: [], solo: 0, flash: 0, serie: 0, serieT: 0, ondes: [], balles: [], bouts: [], t: 0, notes: 0, fini: 0, gele: null, pause: false, melodie: 0,
     coeurs: 3 + (n > 0), max: 3 + (n > 0), retour: 0, secousse: 0 };
   let x = -200; D.toits.forEach((d, i) => { x = lire(i ? d : [0, d[1] + 200, d[2], d[3].replace(/(\d+)/g, m => m)], i, x); });
-if (D.boss) J.boss = { vie: 90, max: 90, h: 420, x: L + 60, t: 0, touche: 0, phase: 1, mort: 0, mode: 'attend', dt: 0, coups: 0, poing: 0, arme: false };
+if (D.boss) J.boss = { vie: 66, max: 66, h: 420, x: L + 60, t: 0, touche: 0, phase: 1, mort: 0, mode: 'attend', dt: 0, coups: 0, poing: 0, arme: false };
   J.p = { x: 40, y: 0, vy: 0, sauts: 2, sol: true, inv: 0, tir: 0, course: 0, presse: 0, coyote: 0, joue: 0 };
   J.cam = J.p.x - X0; J.toit = J.toits[0];
   $('arret').hidden = true; $('bulle').textContent = ''; $('passer').hidden = true;
@@ -174,7 +168,7 @@ function souffler() {
 function degeler() { J.gele = null; $('bulle').textContent = ''; ['bsaut', 'bsaxo', 'bsuper'].forEach(b => $(b).classList.remove('appel')); super_(); }
 
 // Super solo : la jauge se remplit avec les notes et les robots cassés
-const PLEIN = 28;
+const PLEIN = 22;
 function charger(n) { if (J.solo >= PLEIN) return; J.solo = Math.min(PLEIN, J.solo + n); if (J.solo >= PLEIN) { fanfare(); super_(); } }
 function super_() { $('bsuper').hidden = !(J && J.solo >= PLEIN && !J.fini); }
 let soloVu = false;
@@ -219,7 +213,7 @@ function tomber(ko) {
   if (J.coeurs <= 0) { // plus de cœur : dernier drapeau, cœurs remplis (un de plus pour aider après plusieurs essais)
     J.coeurs = J.max + (chutes > 5 ? 2 : 0); cri('On repart !');
     let r = J.toits[0]; for (const t of J.toits) if (t.reprise && t.x <= J.toit.x) r = t;
-    if (J.boss) { const b = J.boss; b.vie = Math.ceil(b.vie / 30) * 30; b.mode = 'repos'; b.dt = 0; b.poing = 0; r = J.toit; }
+    if (J.boss) { const b = J.boss; b.vie = Math.ceil(b.vie / 22) * 22; b.mode = 'repos'; b.dt = 0; b.poing = 0; r = J.toit; }
     J.toit = r;
   }
   const r = J.toit;
@@ -343,7 +337,7 @@ function blesserBoss(n, x, y) {
   B.vie -= n; B.touche = .26; note(n > 1 ? 780 : 520, .1, { vol: .15 }); eclats(x, y, '#ffd21f', n > 1 ? 12 : 5); vibrer(n > 1 ? 40 : 12); if (n > 1) J.secousse = .12;
   pouf(B.x - 30 + Math.random() * 40, J.toit.y - B.h - 60, '-' + n); charger(n > 1 && n < 12 ? .5 : .2);
   if (B.vie <= 0) { B.vie = 0; victoire(); return; }
-  const ph = B.vie > 60 ? 1 : B.vie > 30 ? 2 : 3;
+  const ph = B.vie > 44 ? 1 : B.vie > 22 ? 2 : 3;
   if (ph > B.phase) { B.phase = ph; B.mode = 'repos'; B.dt = -.6; B.poing = 0; J.balles = []; J.secousse = .5; cri(ph === 2 ? 'Son armure craque !' : 'Il est furieux !'); rate(); if (J.coeurs < J.max) { J.coeurs++; pouf(J.p.x, J.p.y - 80, '+1 cœur'); } }
 }
 // Chaque attaque s'annonce, puis part. Après deux ou trois attaques, il s'essouffle : bouche ouverte, dégâts triples.
@@ -555,37 +549,5 @@ function dessiner() {
   if (B && B.arme) { forme(ENCRE, boite(20, 62, L - 40, 20, 10), 4, '#fff'); if (B.vie > 0) forme('#e3202f', boite(23, 65, (L - 46) * B.vie / B.max, 14, 7), 0); }
   else if (!B) { const f = J.objets.find(o => o.t === 'C').x; forme(ENCRE, boite(20, 62, L - 40, 9, 5), 0); forme('#ffd21f', boite(20, 62, Math.max(9, (L - 40) * Math.min(1, p.x / (f - 150))), 9, 5), 0); }
 }
-
-// ---------- Épreuve finale : remettre le message dans l'ordre ----------
-$('ftitre').textContent = M.finale.titre; $('fregle').textContent = M.finale.regle;
-let place = 0, tFinale = 0;
-function finale() {
-  clearTimeout(tFinale); place = 0;
-  $('cases').innerHTML = M.ordre.map(() => '<div class="case"></div>').join('');
-  $('pieces').innerHTML = IDS.map(h => `<button class="piece" data-h="${h}"><i class="ico"></i><b></b></button>`).join('');
-  document.querySelectorAll('.piece').forEach(p => { p.lastChild.textContent = MOTS[p.dataset.h]; });
-  montrer('finale'); bien();
-}
-$('pieces').addEventListener('click', e => {
-  const p = e.target.closest('.piece'); if (!p || p.disabled || place >= M.ordre.length) return;
-  if (p.dataset.h !== M.ordre[place]) {
-    rate(); vibrer(120); p.classList.remove('non'); void p.offsetWidth; p.classList.add('non'); return;
-  }
-  const c = $('cases').children[place]; c.textContent = MOTS[p.dataset.h]; c.classList.add('ok');
-  p.disabled = true; note(440 + place * 130, .18, { type: 'triangle', vol: .3 }); vibrer(30);
-  if (++place === M.ordre.length) tFinale = setTimeout(decode, 900);
-});
-
-// ---------- Message décodé ----------
-$('fintitre').textContent = M.fin.titre; $('aide').textContent = M.fin.aide;
-function decode() {
-  $('phrase').innerHTML = '';
-  M.ordre.forEach((h, i) => { const b = document.createElement('b'); b.textContent = MOTS[h]; b.style.animationDelay = .3 + i * .5 + 's'; $('phrase').append(b); note(120, .22, { type: 'triangle', vers: 45, vol: .6, dans: .3 + i * .5 }); });
-  setTimeout(fanfare, 2400); vibrer([80, 420, 80, 420, 80, 420, 200]);
-  $('aide').hidden = true; $('indice').hidden = false; $('fin').classList.remove('aidee');
-  montrer('fin');
-}
-$('indice').addEventListener('click', () => { $('aide').hidden = false; $('indice').hidden = true; $('fin').classList.add('aidee'); });
-$('rejouer').addEventListener('click', () => { etape = 0; garder(); accueil(); });
 
 accueil();
