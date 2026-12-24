@@ -239,13 +239,16 @@ body.heros #finTxt{font:44px/1 Bangers,Impact,sans-serif!important;letter-spacin
     if (c && c.etape > vue() && v.duration && v.currentTime > v.duration * .9) { try { localStorage.setItem('etape', c.etape); } catch (e) {} }
   });
 
+  // "videoSecours" (H.264) sert aux rares téléphones qui ne lisent pas le HEVC de "video"
+  const source = () => c.videoSecours && !v.canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"') ? c.videoSecours : c.video;
+
   // Cadeau verrouillé : "code" dans cadeaux.js contient l'empreinte SHA-256 de « identifiant:MOT »,
   // et la vidéo n'est chargée qu'une fois le bon mot trouvé
   let cle = '';
   function verrouiller(id) {
     cle = id;
     document.body.classList.toggle('verrou', !!c.code);
-    if (!c.code) { v.src = c.video; return; }
+    if (!c.code) { v.src = source(); return; }
     v.removeAttribute('src'); v.load();
     $('cases').querySelectorAll('span').forEach(s => s.remove());
     for (let i = 0; i < (c.lettres || 5); i++) $('cases').insertBefore(document.createElement('span'), $('code'));
@@ -274,7 +277,7 @@ body.heros #finTxt{font:44px/1 Bangers,Impact,sans-serif!important;letter-spacin
     document.body.classList.remove('verrou');
     $('titre').textContent = c.titreOuvert || c.titre || '';
     $('message').textContent = c.messageOuvert || '';
-    v.src = c.video;
+    v.src = source();
   }
   $('coffre').addEventListener('submit', essayer);
   $('code').addEventListener('input', () => { $('code').value = mot(); $('rate').textContent = ''; cases(); });
@@ -364,7 +367,7 @@ body.heros #finTxt{font:44px/1 Bangers,Impact,sans-serif!important;letter-spacin
   const boutons = () => [$('garder'), $('garder2')];
   const texte = t => boutons().forEach((b, i) => { b.textContent = t || (i ? 'Enregistrer dans mes photos' : 'Enregistrer la vidéo dans mes photos'); });
   function preparer() {
-    if (!prep) prep = fetch(c.video).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => {
+    if (!prep) prep = fetch(source()).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => {
       const nom = (c.titre || 'cadeau').replace(/[^\w\- ]+/g, '').trim().replace(/ +/g, '-') || 'cadeau';
       return fichier = new File([b], nom + '.mp4', { type: 'video/mp4' });
     }).catch(e => { prep = null; throw e; });
