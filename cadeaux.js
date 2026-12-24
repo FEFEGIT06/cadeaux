@@ -16,6 +16,7 @@
 //  Facultatif : surtitre, consigne, invite (texte sous le bouton)
 //  et fond (image de fond).
 //  tele: true ajoute un bouton pour envoyer la vidéo sur la télé (AirPlay).
+//  videoSecours : même vidéo en H.264, si "video" est en HEVC.
 //  Facultatif aussi : fin (texte après la vidéo), code (mot secret, voir
 //  le guide), etape (chasse au trésor à suivre dans l'ordre).
 // ============================================================
@@ -122,13 +123,13 @@ window.CADEAUX = {
     neige: true
   },
 
-  // Vidéo d'exemple en attendant la vraie : elle ira dans videos/heros.mp4
   heros: {
     titre: "Héros, en place !",
     message: "Cette aventure est trop grande pour un petit écran. Mets‑la d'abord sur la télé avec AirPlay.",
     invite: "Puis lance la vidéo",
     fin: "Joyeux Noël, les héros !",
-    video: "videos/exemple-horizontal.mp4",
+    video: "videos/heros.mp4",
+    format: "horizontal",
     fond: "images/heros.jpg",
     theme: "heros",
     tele: true,
