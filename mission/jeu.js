@@ -54,11 +54,13 @@ function accueil() {
 }
 $('zero').addEventListener('click', () => { etape = 0; garder(); accueil(); });
 const continuer = () => { if (etape >= 4) location.href = '../enigme/#decode'; else lancer(etape); };
-$('accepter').addEventListener('click', () => { bien(); continuer(); });
+$('accepter').addEventListener('click', () => { bien(); if (etape) continuer(); else montrer('dialogue'); });
+$('replique').textContent = M.dialogue; $('partir').textContent = M.depart;
+$('partir').addEventListener('click', () => { bien(); continuer(); });
 $('suite').addEventListener('click', () => { bien(); continuer(); });
 function carte(n) {
   const N = M.niveaux[n];
-  $('carte').dataset.h = N.heros; $('libre').textContent = N.libre; $('pouvoir').textContent = N.pouvoir; 
+  $('carte').dataset.h = N.heros; $('portrait').src = `images/portrait-${N.heros}.jpg`; $('libre').textContent = N.libre; $('pouvoir').textContent = N.pouvoir; 
   $('gaintxt').textContent = n === 3 ? 'Ton tableau de code est complet !' : `Ligne de code gagnée : ${n + 1} sur 4`;
   $('tableau').innerHTML = ['chef', 'coq', 'saxo', 'dj'].map(h => {
     const k = M.niveaux.findIndex(x => x.heros === h);
@@ -555,4 +557,5 @@ function dessiner() {
   else if (!B) { const f = J.objets.find(o => o.t === 'C').x; forme(ENCRE, boite(20, 62, L - 40, 9, 5), 0); forme('#ffd21f', boite(20, 62, Math.max(9, (L - 40) * Math.min(1, p.x / (f - 150))), 9, 5), 0); }
 }
 
+M.niveaux.forEach(n => { new Image().src = `images/portrait-${n.heros}.jpg`; }); // prêts d'avance
 accueil();
