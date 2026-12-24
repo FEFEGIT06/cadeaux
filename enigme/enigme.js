@@ -5,7 +5,7 @@ if (etape < 4 && location.hash !== '#decode') location.replace('../mission/'); /
 
 const T = MISSION.enigme;
 const MESSAGE = ['APPROCHE LE', 'TELEPHONE DU', 'COQ ROUGE'];
-const NOMS = { chef: 'Le cuisinier', coq: 'Le rugbyman', saxo: 'Le musicien', dj: 'La DJ' };
+const NOMS = MISSION.noms;
 const LIGNES = Object.fromEntries(Object.keys(NOMS).map(h => [h, [NOMS[h], MISSION.niveaux.find(n => n.heros === h).code]]));
 
 const $ = id => document.getElementById(id);
@@ -32,7 +32,7 @@ let trouvees, cible, erreurs, notes;
 
 function reveler(l) { trouvees.add(l); cases.filter(c => c.dataset.l === l).forEach(c => { c.classList.add('vu'); c.lastChild.textContent = l; }); }
 function suivante() {
-  erreurs = 0; $('info').textContent = T.regle; document.querySelectorAll('em').forEach(e => e.classList.remove('aide'));
+  erreurs = 0; const exemple = !trouvees.size; $('info').textContent = exemple ? T.exemple : T.regle; $('code').classList.toggle('exemple', exemple); document.querySelectorAll('em').forEach(e => e.classList.remove('aide'));
   cases.forEach(c => c.classList.remove('ici'));
   const c = cases.find(c => !trouvees.has(c.dataset.l)); cible = c && c.dataset.l;
   if (!c) { $('cherche').style.visibility = 'hidden'; setTimeout(fin, 900); return; }
@@ -40,7 +40,7 @@ function suivante() {
 }
 function commencer() {
   trouvees = new Set(); notes = 0; cases.forEach(c => { c.classList.remove('vu'); c.lastChild.textContent = ''; });
-  $('cherche').style.visibility = ''; reveler('A'); suivante(); montrer('code'); note(660);
+  $('cherche').style.visibility = ''; suivante(); montrer('code'); note(660);
 }
 $('go').addEventListener('click', commencer);
 $('table').addEventListener('click', e => {

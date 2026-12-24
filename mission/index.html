@@ -34,12 +34,16 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
 /* Héros libéré */
 #carte{background:var(--c);justify-content:center;gap:clamp(12px,2.8dvh,26px);padding:20px;overflow:hidden}
 #carte::before{content:"";position:absolute;inset:-60%;z-index:-1;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 7.5deg,transparent 7.5deg 15deg)}
-#carte .ico{width:min(40vw,20dvh);height:min(40vw,20dvh);color:var(--encre)}
+#carte .ico{width:min(36vw,16dvh);height:min(36vw,16dvh);color:var(--encre)}
 #carte[data-h=coq] .ico{color:#fff}
 #carte h2{font-size:clamp(38px,11.5vw,60px);max-width:10ch;color:#fff}
 #gain span{color:var(--encre)}#carte[data-h=coq] #gain span{color:#fff}
 #gain{display:flex;flex-direction:column;align-items:center;gap:6px}
-.mot{font:34px/1 Bangers,Impact,sans-serif;letter-spacing:.03em;padding:11px 18px 9px;border:3px solid var(--encre);background:#fff;color:var(--encre);transform:rotate(-2deg)}
+.rang{display:grid;grid-template-columns:104px 168px;align-items:center;gap:8px;font:20px/1 Bangers,Impact,sans-serif;letter-spacing:.03em;color:var(--encre);background:#fff;border:2px solid var(--encre);padding:5px 9px 4px;margin-bottom:-2px}
+.rang em{font-style:normal;text-align:right;font-size:18px}.rang b{font-weight:400;display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.rang.non{background:#c9cede;color:#6a7196}.rang.neuf{background:var(--jaune);transform:scale(1.07);position:relative;z-index:1;animation:neuf .6s .5s both}
+@keyframes neuf{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1.07)}}
+#carte h2{white-space:normal}
 
 /* Aventure */
 #jeu{background:var(--nuit);width:min(100%,64dvh);margin:0 auto}
@@ -102,13 +106,13 @@ h1{font-size:clamp(50px,16vw,96px);color:var(--jaune);transform:rotate(-4deg);ma
   <i class="ico"></i>
   <h2 id="libre"></h2>
   <p class="bulle" id="pouvoir"></p>
-  <div id="gain"><span>Sa ligne du code secret</span><b class="mot" id="mot"></b></div>
+  <div id="gain"><span id="gaintxt"></span><div id="tableau"></div></div>
   <button class="gros" id="suite"></button>
 </section>
 
 <div id="paysage">Remets le téléphone debout</div>
 
-<script src="mission.js?v=3"></script>
-<script src="jeu.js?v=3"></script>
+<script src="mission.js?v=5"></script>
+<script src="jeu.js?v=5"></script>
 </body>
 </html>

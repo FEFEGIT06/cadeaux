@@ -58,8 +58,13 @@ $('accepter').addEventListener('click', () => { bien(); continuer(); });
 $('suite').addEventListener('click', () => { bien(); continuer(); });
 function carte(n) {
   const N = M.niveaux[n];
-  $('carte').dataset.h = N.heros; $('libre').textContent = N.libre; $('pouvoir').textContent = N.pouvoir; $('mot').textContent = N.code;
-  $('suite').textContent = n === 3 ? 'Décoder le message' : n === 2 ? 'Affronter le Grand Silence' : 'Niveau suivant';
+  $('carte').dataset.h = N.heros; $('libre').textContent = N.libre; $('pouvoir').textContent = N.pouvoir; 
+  $('gaintxt').textContent = n === 3 ? 'Ton tableau de code est complet !' : `Ligne de code gagnée : ${n + 1} sur 4`;
+  $('tableau').innerHTML = ['chef', 'coq', 'saxo', 'dj'].map(h => {
+    const k = M.niveaux.findIndex(x => x.heros === h);
+    return `<div class="rang ${k > n ? 'non' : k === n ? 'neuf' : ''}"><em>${M.noms[h]}</em><b>${[...(k > n ? '???????' : M.niveaux[k].code)].map(l => `<i>${l}</i>`).join('')}</b></div>`;
+  }).join('');
+  $('suite').textContent = n === 3 ? 'Décoder le message' : n === 2 ? 'Affronter le boss' : 'Niveau suivant';
   montrer('carte'); fanfare();
 }
 addEventListener('contextmenu', e => e.preventDefault());
